@@ -1,0 +1,21 @@
+package EmployeeManagementSystem.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+/**
+ * Request payload for authenticating a user by username or email.
+ */
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class LoginRequest {
+
+    @NotBlank(message = "Username or email is required")
+    private String identifier;
+
+    @NotBlank(message = "Password is required")
+    private String password;
+}
